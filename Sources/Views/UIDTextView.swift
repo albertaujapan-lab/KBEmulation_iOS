@@ -74,7 +74,7 @@ final class CustomHIDTextView: UITextView {
             }
 
             // Item 16: Intercept Shift+Enter (main return or keypad enter) and insert "\n".
-            if (key.keyCode == .keyboardReturnOrEnter || key.keyCode == .keyboardKeypadEnter) && modifiers == .shift {
+            if (key.keyCode == .keyboardReturnOrEnter || key.keyCode == .keypadEnter) && modifiers == .shift {
                 insertText("\n")
                 continue
             }

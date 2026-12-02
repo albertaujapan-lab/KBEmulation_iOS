@@ -24,19 +24,21 @@ jobs:
 
       - name: Run unit tests on iOS Simulator
         run: |
-          SIM_ID=$(python3 -c '
+          SDK_MAJOR=$(xcrun --sdk iphonesimulator --show-sdk-version | cut -d. -f1)
+          SIM_ID=$(python3 -c "
           import json, subprocess, sys
-          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
-          for runtime, devices in sorted(data["devices"].items(), reverse=True):
-              if "iOS" not in runtime:
-                  continue
-              for dev in devices:
-                  if dev.get("isAvailable") and "iPhone" in dev.get("name", ""):
-                      print(dev["udid"])
+          sdk_major = '$SDK_MAJOR'
+          data = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j']))
+          runtimes = sorted([r for r in data['devices'].keys() if 'iOS' in r], reverse=True)
+          preferred = [r for r in runtimes if f'iOS-{sdk_major}-' in r or r.endswith(f'iOS-{sdk_major}')]
+          for runtime in preferred + [r for r in runtimes if r not in preferred]:
+              for dev in data['devices'][runtime]:
+                  if dev.get('isAvailable') and 'iPhone' in dev.get('name', ''):
+                      print(dev['udid'])
                       sys.exit(0)
           sys.exit(1)
-          ')
-          echo "Using iOS Simulator UDID: $SIM_ID"
+          ")
+          echo "Using iOS Simulator UDID: $SIM_ID (SDK major: $SDK_MAJOR)"
           xcodebuild test \
             -project KBEmulation_iOS.xcodeproj \
             -scheme KBEmulation_iOS \
