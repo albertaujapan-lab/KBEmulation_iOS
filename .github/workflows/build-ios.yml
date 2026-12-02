@@ -42,8 +42,7 @@ jobs:
             -scheme KBEmulation_iOS \
             -configuration Debug \
             -destination "platform=iOS Simulator,id=$SIM_ID" \
-            -derivedDataPath build/TestDerivedData \
-            CODE_SIGNING_ALLOWED=NO
+            -derivedDataPath build/TestDerivedData
 
       - name: Build unsigned Release app for iOS device
         run: |
