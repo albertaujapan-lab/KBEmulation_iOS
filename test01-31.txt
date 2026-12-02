@@ -1,0 +1,43 @@
+Test#01 list the full test steps. The difference between test#01 and other tests are Step#1 and 4 only. 
+Therefore, only these two steps are listed in this file.
+
+Test#01 details
+---------------
+1. Please display the below Header in the instruction TextView
+
+	Test_Case01
+	===========
+	HID_CCID\n\n 
+
+2. After test header display, please display the below instructions for test#01-31
+
+   Please present cards in the below orders.
+   
+   1. Mifare 7B UID
+   2. ACOS-RT V1.09 (Type B)
+   3. Suica
+   4. Topaz
+   5. Innovatron
+   6. SRIX512
+   7. PicoPass 2K 
+   8. NXP ICode SLIX
+   9. CTS
+   
+3. Enable Check button and set focus to TextView#2.
+4. When user press button_check, please check the content of text_view_uid equals to below string
+   "04 1E 65 EA A9 48 80 01 00 00 00 01 01 04 10 C3 0B 0E 05 2A 0A 3C 00 00 22 17 C5 38 87 0B 2E 34 0D 02 D0 AE 31 95 04 08 00 12 E0 C9 D7 A9 84 50 01 04 E0 F7 EB 82 0D "
+   
+5. Please perform the actions stated in Point#15 of file Prompt#1.txt
+
+Test#02 details
+---------------
+Header:	
+	Test_Case02
+	===========
+	Cap_Off\n\n 
+	
+Expected string:
+"04 1e 65 ea a9 48 80\n01 00 00 00\n01 01 04 10 c3 0b 0e 05\n2a 0a 3c 00\n00 22 17 c5\n38 87 0b 2e 34 0d 02 d0\nae 31 95 04 08 00 12 e0\nc9 d7 a9 84 50 01 04 e0\nf7 eb 82 0d\n"
+   
+	
+	

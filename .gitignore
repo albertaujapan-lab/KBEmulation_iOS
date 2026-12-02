@@ -1,0 +1,18 @@
+# Generated Xcode project (recreated by XcodeGen on macOS CI)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+
+# Build artifacts
+build/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS / Windows OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Prompt / local planning scratch notes (optional - keep tracked if desired)

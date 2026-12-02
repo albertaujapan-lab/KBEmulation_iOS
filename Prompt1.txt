@@ -1,0 +1,107 @@
+01. Please create an iOS project in C:\Codes\KBEmulation_iOS. The project name is also KBEmulation-iOS.
+02. The App should be able to be executed by iOS16/iPadOS16 or above.
+03. The program should works in both iPhone and iPad.
+04. The lamguage of the program should be in Swift.
+05. The UI should be developed in SwiftUI.
+06. Building native iOS applications requires Apple's Xcode and macOS toolchains. Since the program is created in Windows 11 and therefore cannot directly compile Swift apps targeting iOS devices, 
+   please use a cloud-and-sideload approach with a project XcodeGen (project.yml) to generate KBEmulation_iOS.xcodeproj automatically on the GitHub Actions macOS runner:
+
+[Windows 11 PC] 
+      │  git push
+      ▼
+[GitHub Repository]
+      │  triggers cloud macOS Runner
+      ▼
+[GitHub Actions (iOS16/iPadOS16)] ──> Compiles & builds an unsigned KBEmulation_iOS.ipa
+      |                                Bundle ID is com.acs.KBEmulation_iOS.  
+      │  download artifact
+      ▼
+[Windows 11 PC]
+      │  Sideloadly (USB / Wi-Fi)
+      ▼
+[Physical iPhone] ───────────────> App installed & ready to test!
+
+07. The Portrait Layout of the Android App looks like as below:
+                                 ------    
+   Test No : 1-20     Language:  |Lang|   
+                                 ------   
+   -------                  -------
+   |Start|                  |Check|
+   -------                  -------
+
+   Instructions
+   |------------------------------|
+   |   TextView#1                 |
+   |                              |
+   |------------------------------|
+   
+   UID
+   |------------------------------|
+   |   TextView#2                 |
+   |                              |
+   |------------------------------|
+
+	
+	Test No: - a label.
+	1-20 is a textbox for user to input test numbers.
+		1-20 means test#1 to test#20 will be executed when Start button is pressed.
+		1,3,5 means test#1, test#3 and test#5 will be executed when Start button is pressed.
+		1-3, 6-8 means test#1,2,3,6,7,8 will be executed when Start button is pressed.
+		1 is the minimum value. 
+		If duplicates happens (1,3,1), please treat it as (1,3).
+		Allow unsorted input, but the actual test sequence should be sorted.
+	    Invalid syntax are (abc, 5-2, 1-)
+		
+	Instructions - a label.
+	UID - a label.
+	Language: - a label
+	Lang - a combo box containing three strings, namely, English, French and Lithuanian. The default string show is English.
+	Start - a button
+	Check - a button which is in disable state.
+	TextView#1 (instruction) is read-only.
+	TextView#2 (UID) be editable (scrollable, selectable, copyable) with iOS text mutations disabled so HID keyboard input is captured verbatim.
+	Both TextView#1 and 2 should have word-wrapping enabled.
+	
+08. The Landscape of Layout is as below
+                                 ------   -------   -------
+   Test No : 1-20     Language:  |Lang|   |Start|   |Check|
+                                 ------   -------   -------
+   
+   Instructions						   UID
+   |------------------------------|			|-------------------------|
+   | TextView#1                   |			|TextView#2               |
+   |                              |			|						  |
+   |------------------------------|			|-------------------------|
+   
+09. When the user press Start button, the program Check whether 
+     1. the number of tests selected is greater than zero.
+	 2. the maximum input test number is 52 if the selected language in Lang combo box is English, otherwise the maximum value is 31.
+	 
+10. If any of condition 1 or 2 are not met, please display warning message in TextView Control#1. Otherwise, please proceed the below steps.
+11. Please clear the content of both TextView#1 and TextView#2, disable Test No and Language controls.
+12. The text of the Start button is updated to Stop. In case the user press the Stop button during mid-run, 
+	- please abonded the execution of the program. 
+	- disable the Check button.
+	- the text of the Stop button is reverted to Start.
+	
+13. The program should enable Check button and shift the focus to TestView#2.
+14. When the Check button is pressed, the program with compare the content of TextView#2 and the expected content of the test# currently run.
+    The text comparison should including both starting and trailing newlines/spaces/tab and case.
+	 
+15. Please display the result in TextView#1. If there is remaining tests, please clear content of both TextViews and continue to next one. 
+    Otherwise, please Update test of Stop button to Start, disable the Check Button.
+	
+16. TextView#2 should intercept Tab / Shift+Tab (preventing iOS focus navigation) and insert a literal tab character "\t" (ASCII 0x09) into itself.
+    It also should match Shift+Enter inserting "\n".
+	 
+17. The details of test#1 and test#2 are put in the file test01-31.txt. The details of remaining tests will be provided later.
+    If the user input a test outside test#1 and 2 at this moment, please stop the execution.
+	
+18. The Language drops down only determine the maximum value of the test number. If possible, I would like to have the virtual input keyboard updated to that language if possible.
+    English - English (US) keyboard.
+	French - French (France) keyboard.
+	Lithuanian - Lithuanian keyboard.
+	
+	When the user select a Language in the Lang combo box, the program should check whether the virtual input keyboard is installed.
+	If not, please display and error message in the Instruction TextView and stop the execution.
+
