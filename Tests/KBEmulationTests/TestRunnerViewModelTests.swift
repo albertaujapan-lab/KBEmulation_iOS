@@ -97,7 +97,7 @@ final class TestRunnerViewModelTests: XCTestCase {
 
         let test52 = TestCatalog.testCase(for: 52)!
         XCTAssertTrue(test52.expectedUID.hasPrefix("55 AA 55 AA "))
-        XCTAssertTrue(test52.expectedUID.hasSuffix("00 00 03 02 01 00 aa 55 aa 55"))
+        XCTAssertTrue(test52.expectedUID.hasSuffix("00 00 03 02 01 00 aa 55 aa 55\n"))
     }
 
     func testSpecialCustomizedCharacterCases34_42_44_45() {
