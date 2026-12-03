@@ -31,17 +31,20 @@ final class TestRunnerViewModelTests: XCTestCase {
     }
 
     func testUnimplementedTestHaltsExecution() {
-        let vm = TestRunnerViewModel(keyboardService: MockKeyboardService(installedLanguages: [.english]))
-        vm.testNoInput = "45-46"
+        let vm = TestRunnerViewModel(
+            keyboardService: MockKeyboardService(installedLanguages: [.english]),
+            testProvider: { number in number == 52 ? nil : TestCatalog.testCase(for: number) }
+        )
+        vm.testNoInput = "51-52"
         vm.handleStartOrStopTapped()
 
         XCTAssertFalse(vm.isRunning)
         XCTAssertFalse(vm.isCheckEnabled)
-        XCTAssertTrue(vm.instructionsText.contains("#46"))
+        XCTAssertTrue(vm.instructionsText.contains("#52"))
     }
 
-    func testCatalogContainsAllTests01Through45() {
-        for number in 1...45 {
+    func testCatalogContainsAllTests01Through52() {
+        for number in 1...52 {
             let testCase = TestCatalog.testCase(for: number)
             XCTAssertNotNil(testCase, "Missing Test#\(number) in TestCatalog")
             if let testCase {
@@ -50,15 +53,51 @@ final class TestRunnerViewModelTests: XCTestCase {
                 XCTAssertEqual(testCase.title, expectedTitle)
                 XCTAssertTrue(testCase.header.hasPrefix("\(expectedTitle)\n===========\n"))
                 XCTAssertTrue(testCase.header.hasSuffix("\n\n"))
-                if number <= 31 {
+                switch number {
+                case 1...31:
                     XCTAssertEqual(testCase.instructions, TestCatalog.cardOrderInstructions01To31)
-                } else {
+                case 32...45:
                     XCTAssertEqual(testCase.instructions, TestCatalog.mifare7BUIDInstruction32To45)
+                case 46...50:
+                    XCTAssertEqual(testCase.instructions, TestCatalog.desfireCardInstruction46To50)
+                case 51:
+                    XCTAssertEqual(testCase.instructions, "Please put Suica Card (Pattern use) on top of the reader.")
+                case 52:
+                    XCTAssertEqual(testCase.instructions, "Please put SLIX2 on top of the reader.")
+                default:
+                    XCTFail("Unexpected test number \(number)")
                 }
                 XCTAssertFalse(testCase.expectedUID.isEmpty)
             }
         }
-        XCTAssertNil(TestCatalog.testCase(for: 46))
+        XCTAssertNil(TestCatalog.testCase(for: 53))
+    }
+
+    func testDesfireSuicaSlix2Cases46Through52() {
+        let test46 = TestCatalog.testCase(for: 46)!
+        XCTAssertTrue(test46.expectedUID.hasPrefix("9000\nqwertyuiop"))
+        XCTAssertTrue(test46.expectedUID.contains("[]{}\\|;:'\",<.>"))
+        XCTAssertTrue(test46.expectedUID.contains("\n\\||;:\"00000000000000010Ab\n"))
+
+        let test47 = TestCatalog.testCase(for: 47)!
+        XCTAssertTrue(test47.expectedUID.hasPrefix("\"0A\t09\t08"))
+        XCTAssertTrue(test47.expectedUID.contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`"))
+        XCTAssertTrue(test47.expectedUID.hasSuffix("$#\"! -90-00\n"))
+
+        let test48 = TestCatalog.testCase(for: 48)!
+        XCTAssertTrue(test48.expectedUID.contains("20\\21\\22\\23"))
+        XCTAssertTrue(test48.expectedUID.hasSuffix("20212223\"~<>?"))
+
+        let test50 = TestCatalog.testCase(for: 50)!
+        XCTAssertTrue(test50.expectedUID.hasSuffix("18446744073709551615\n\n"))
+
+        let test51 = TestCatalog.testCase(for: 51)!
+        XCTAssertTrue(test51.expectedUID.hasPrefix("c003009000\n"))
+        XCTAssertTrue(test51.expectedUID.hasSuffix("00 90 00 03 c0\n"))
+
+        let test52 = TestCatalog.testCase(for: 52)!
+        XCTAssertTrue(test52.expectedUID.hasPrefix("55 AA 55 AA "))
+        XCTAssertTrue(test52.expectedUID.hasSuffix("00 00 03 02 01 00 aa 55 aa 55"))
     }
 
     func testSpecialCustomizedCharacterCases34_42_44_45() {

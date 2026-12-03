@@ -19,8 +19,10 @@ enum TestCatalog {
     /// Shared instructions for Test#32 through Test#45 (from test32-45.txt).
     static let mifare7BUIDInstruction32To45 = "Please put Mifare 7B UID card on top of the reader."
 
-    /// Registry of implemented test cases keyed by 1-based test number.
-    /// Additional English tests (46...52) can be added directly to this dictionary.
+    /// Shared instructions for Test#46 through Test#50 (from test46-52.txt).
+    static let desfireCardInstruction46To50 = "Please put Desfire Card on top of the reader."
+
+    /// Registry of all 52 implemented test cases keyed by 1-based test number.
     static let testsByNumber: [Int: TestCase] = [
         1: TestCase(
             id: 1,
@@ -336,6 +338,55 @@ enum TestCatalog {
             header: "Test_Case45\n===========\nCustomized Characters Test#014 - <SPACE><DEL> <DEL><SPACE> <DEL><DEL>\\t\\n\n\n",
             instructions: mifare7BUIDInstruction32To45,
             expectedUID: "0 1 6 e a 4 "
+        ),
+        46: TestCase(
+            id: 46,
+            title: "Test_Case46",
+            header: "Test_Case46\n===========\nDesfire RW1 Test\n\n",
+            instructions: desfireCardInstruction46To50,
+            expectedUID: "9000\nqwertyuiopasdfghjklzxcvbnm\nAa\n!@#$%^&*()_+[]{}\\|;:'\",<.>/?`~-=\n0102030405060708090a\n010 009 008 007 006 005 004 003 002 001!!\n00217304205466536202\n\t01@02@03@04@05@06@07@08@09@0a@0b@0c@0d@0e@0f@10@90@00#$%^&*()\n-_=+[{]}0102030405060708090A0B0C0D0E0F10\n\\||;:\"00000000000000010Ab\n"
+        ),
+        47: TestCase(
+            id: 47,
+            title: "Test_Case47",
+            header: "Test_Case47\n===========\nDesfire RW2 Test\n\n",
+            instructions: desfireCardInstruction46To50,
+            expectedUID: "\"0A\t09\t08\t07\t06\t05\t04\t03\t02\t01~,<.>\n01_02_03_04_05_06_07_08_09_0A_0B_0C_0D_0E_0F_10g\n !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~~\n~~}|{zyxwvutsrqponmlkjihgfedcba`_^]\\[ZYXWVUTSRQPONMLKJIHGFEDCBA@?>=<;:9876543210/.-,+*)('&%$#\"! -90-00\n"
+        ),
+        48: TestCase(
+            id: 48,
+            title: "Test_Case48",
+            header: "Test_Case48\n===========\nDesfire RW3 Test\n\n",
+            instructions: desfireCardInstruction46To50,
+            expectedUID: "abcdefghijkl20$21$22$23ABCDEFGHIJKL\nmnopqrstuvwxyz1220\\21\\22\\23MNOPQRSTUVWXYZ!@\n34567890\t -=[20 21 22 23#$%^&*()\t _+{\n`,./20212223\"~<>?"
+        ),
+        49: TestCase(
+            id: 49,
+            title: "Test_Case49",
+            header: "Test_Case49\n===========\nDesfire Offset Test\n\n",
+            instructions: desfireCardInstruction46To50,
+            expectedUID: "0102030405060708090A0B0C0D0E0F101112131415161718191A1B1C1D1E1F202122232425262728292A2B2C2D2E2F303132333435363738393A3B3C3D3E3F404142434445464748494A4B4C4D4E4F505152535455565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFE9000\nABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFE9000\n565758595A5B5C5D5E5F606162636465666768696A6B6C6D6E6F707172737475767778797A7B7C7D7E7F808182838485868788898A8B8C8D8E8F909192939495969798999A9B9C9D9E9FA0A1A2A3A4A5A6A7A8A9AAABACADAEAFB0B1B2B3B4B5B6B7B8B9BABBBCBDBEBFC0C1C2C3C4C5C6C7C8C9CACBCCCDCECFD0D1D2D3D4D5D6D7D8D9DADBDCDDDEDFE0E1E2E3E4E5E6E7E8E9EAEBECEDEEEFF0F1F2F3F4F5F6F7F8F9FAFBFCFDFE9000\nFE9000\nabacadaeafb0b1b2b3b4\n180 179 178 177 176 175 174 173 172 171\n171 172 173 174 175 176 177 178 179 180\n"
+        ),
+        50: TestCase(
+            id: 50,
+            title: "Test_Case50",
+            header: "Test_Case50\n===========\nDesfire DDDD Test\n\n",
+            instructions: desfireCardInstruction46To50,
+            expectedUID: "255 255 128 000 000 000 000 000 000 001\n9223372036854775809\n18446744073709551615\n\n"
+        ),
+        51: TestCase(
+            id: 51,
+            title: "Test_Case51",
+            header: "Test_Case51\n===========\nSuica Script Test\n\n",
+            instructions: "Please put Suica Card (Pattern use) on top of the reader.",
+            expectedUID: "c003009000\nC003009000\n000144000003192\n192003001100001\nc0\n03\n00\n90\n00\n92\n01\n00\n96\n02\n00\n00\n97\n14\n14\n01\n01\n01\n03\n10\ncf\n0b\n01\n04\n10\n0b\n4b\n42\n84\n85\nd0\nff\n00\n03\n90\n00\n00 90 00 03 c0\n"
+        ),
+        52: TestCase(
+            id: 52,
+            title: "Test_Case52",
+            header: "Test_Case52\n===========\nSLIX2 Script Test\n\n",
+            instructions: "Please put SLIX2 on top of the reader.",
+            expectedUID: "55 AA 55 AA 00 01 02 03 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 11 11 11 11 22 22 22 22 33 33 33 33 44 44 44 44 55 55 55 55 66 66 66 66 77 77 77 77 88 88 88 88 0A 0B 0C 0D 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 AA 55 AA\naa 55 aa 55 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0d 0c 0b 0a 88 88 88 88 77 77 77 77 66 66 66 66 55 55 55 55 44 44 44 44 33 33 33 33 22 22 22 22 11 11 11 11 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 03 02 01 00 aa 55 aa 55 90 00\n55 aa 55 aa 00 01 02 03 00 00\n00 00 03 02 01 00 aa 55 aa 55"
         )
     ]
 
