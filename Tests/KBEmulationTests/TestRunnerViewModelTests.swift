@@ -32,16 +32,16 @@ final class TestRunnerViewModelTests: XCTestCase {
 
     func testUnimplementedTestHaltsExecution() {
         let vm = TestRunnerViewModel(keyboardService: MockKeyboardService(installedLanguages: [.english]))
-        vm.testNoInput = "31-32"
+        vm.testNoInput = "45-46"
         vm.handleStartOrStopTapped()
 
         XCTAssertFalse(vm.isRunning)
         XCTAssertFalse(vm.isCheckEnabled)
-        XCTAssertTrue(vm.instructionsText.contains("#32"))
+        XCTAssertTrue(vm.instructionsText.contains("#46"))
     }
 
-    func testCatalogContainsAllTests01Through31() {
-        for number in 1...31 {
+    func testCatalogContainsAllTests01Through45() {
+        for number in 1...45 {
             let testCase = TestCatalog.testCase(for: number)
             XCTAssertNotNil(testCase, "Missing Test#\(number) in TestCatalog")
             if let testCase {
@@ -50,11 +50,32 @@ final class TestRunnerViewModelTests: XCTestCase {
                 XCTAssertEqual(testCase.title, expectedTitle)
                 XCTAssertTrue(testCase.header.hasPrefix("\(expectedTitle)\n===========\n"))
                 XCTAssertTrue(testCase.header.hasSuffix("\n\n"))
-                XCTAssertEqual(testCase.instructions, TestCatalog.cardOrderInstructions01To31)
+                if number <= 31 {
+                    XCTAssertEqual(testCase.instructions, TestCatalog.cardOrderInstructions01To31)
+                } else {
+                    XCTAssertEqual(testCase.instructions, TestCatalog.mifare7BUIDInstruction32To45)
+                }
                 XCTAssertFalse(testCase.expectedUID.isEmpty)
             }
         }
-        XCTAssertNil(TestCatalog.testCase(for: 32))
+        XCTAssertNil(TestCatalog.testCase(for: 46))
+    }
+
+    func testSpecialCustomizedCharacterCases34_42_44_45() {
+        let test34 = TestCatalog.testCase(for: 34)!
+        XCTAssertTrue(test34.expectedUID.hasSuffix(":\""))
+        XCTAssertFalse(test34.expectedUID.hasSuffix("\n"))
+
+        let test42 = TestCatalog.testCase(for: 42)!
+        XCTAssertEqual(test42.expectedUID.count, 30)
+        XCTAssertTrue(test42.expectedUID.contains("\\\\"))
+
+        let test44 = TestCatalog.testCase(for: 44)!
+        XCTAssertTrue(test44.expectedUID.hasPrefix("\t-04  "))
+        XCTAssertTrue(test44.expectedUID.hasSuffix("80\t\n"))
+
+        let test45 = TestCatalog.testCase(for: 45)!
+        XCTAssertEqual(test45.expectedUID, "0 1 6 e a 4 ")
     }
 
     func testCase21TabAndNewlineExactMatch() {

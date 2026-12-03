@@ -16,8 +16,11 @@ enum TestCatalog {
     9. CTS
     """
 
+    /// Shared instructions for Test#32 through Test#45 (from test32-45.txt).
+    static let mifare7BUIDInstruction32To45 = "Please put Mifare 7B UID card on top of the reader."
+
     /// Registry of implemented test cases keyed by 1-based test number.
-    /// Additional English tests (32...52) can be added directly to this dictionary.
+    /// Additional English tests (46...52) can be added directly to this dictionary.
     static let testsByNumber: [Int: TestCase] = [
         1: TestCase(
             id: 1,
@@ -235,6 +238,104 @@ enum TestCatalog {
             header: "Test_Case31\n===========\nReversed 15693 Only & Caps Sync\n\n",
             instructions: cardOrderInstructions01To31,
             expectedUID: "04 1E 65 EA A9 48 80\n01 00 00 00\n01 01 04 10 C3 0B 0E 05\n2A 0A 3C 00\n00 22 17 C5\n38 87 0B 2E 34 0D 02 D0\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\nF7 EB 82 0D\n"
+        ),
+        32: TestCase(
+            id: 32,
+            title: "Test_Case32",
+            header: "Test_Case32\n===========\nCustomized Characters Test#001 - !@ #$ %^\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "!@04#$1E#$65#$EA#$A9#$48#$80%^"
+        ),
+        33: TestCase(
+            id: 33,
+            title: "Test_Case33",
+            header: "Test_Case33\n===========\nCustomized Characters Test#002 -  &* () _+\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "&*04()1E()65()EA()A9()48()80_+"
+        ),
+        34: TestCase(
+            id: 34,
+            title: "Test_Case34",
+            header: "Test_Case34\n===========\nCustomized Characters Test#003 - {} || :\"\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "{}04||1E||65||EA||A9||48||80:\""
+        ),
+        35: TestCase(
+            id: 35,
+            title: "Test_Case35",
+            header: "Test_Case35\n===========\nCustomized Characters Test#004 - ~< >? <SPACE>-\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "~<04>?1E>?65>?EA>?A9>?48>?80 -"
+        ),
+        36: TestCase(
+            id: 36,
+            title: "Test_Case36",
+            header: "Test_Case36\n===========\nCustomized Characters Test#005 - aB cD eF\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "aB04cD1ecD65cDeacDa9cD48cD80eF"
+        ),
+        37: TestCase(
+            id: 37,
+            title: "Test_Case37",
+            header: "Test_Case37\n===========\nCustomized Characters Test#006 - gH iJ kL\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "gH04iJ1eiJ65iJeaiJa9iJ48iJ80kL"
+        ),
+        38: TestCase(
+            id: 38,
+            title: "Test_Case38",
+            header: "Test_Case38\n===========\nCustomized Characters Test#007 - Mn Op Qr\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "Mn04Op1eOp65OpeaOpa9Op48Op80Qr"
+        ),
+        39: TestCase(
+            id: 39,
+            title: "Test_Case39",
+            header: "Test_Case39\n===========\nCustomized Characters Test#008 - St Uv Wx\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "St04Uv1eUv65UveaUva9Uv48Uv80Wx"
+        ),
+        40: TestCase(
+            id: 40,
+            title: "Test_Case40",
+            header: "Test_Case40\n===========\nCustomized Characters Test#009 - Yz 12 34\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "Yz04121e126512ea12a91248128034"
+        ),
+        41: TestCase(
+            id: 41,
+            title: "Test_Case41",
+            header: "Test_Case41\n===========\nCustomized Characters Test#010 - 56 78 90\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "5604781e786578ea78a97848788090"
+        ),
+        42: TestCase(
+            id: 42,
+            title: "Test_Case42",
+            header: "Test_Case42\n===========\nCustomized Characters Test#011 - [] \\ ;'\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: #"[]04\\1e\\65\\ea\\a9\\48\\80;'"#
+        ),
+        43: TestCase(
+            id: 43,
+            title: "Test_Case43",
+            header: "Test_Case43\n===========\nCustomized Characters Test#012 - `, ./ <CAP>a\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "`,04./1e./65./ea./a9./48./80A"
+        ),
+        44: TestCase(
+            id: 44,
+            title: "Test_Case44",
+            header: "Test_Case44\n===========\nCustomized Characters Test#013 - \\t- <SPACE><SPACE> \\t\\n\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "\t-04  1e  65  ea  a9  48  80\t\n"
+        ),
+        45: TestCase(
+            id: 45,
+            title: "Test_Case45",
+            header: "Test_Case45\n===========\nCustomized Characters Test#014 - <SPACE><DEL> <DEL><SPACE> <DEL><DEL>\\t\\n\n\n",
+            instructions: mifare7BUIDInstruction32To45,
+            expectedUID: "0 1 6 e a 4 "
         )
     ]
 

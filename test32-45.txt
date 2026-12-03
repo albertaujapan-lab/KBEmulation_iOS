@@ -1,0 +1,118 @@
+Please note that test#32-45 test only Mifare 7B UID card. Therefore, instead of showing the below messages after header.
+
+   Please present cards in the below orders.
+   
+   1. Mifare 7B UID
+   2. ACOS-RT V1.09 (Type B)
+   3. Suica
+   4. Topaz
+   5. Innovatron
+   6. SRIX512
+   7. PicoPass 2K 
+   8. NXP ICode SLIX
+   9. CTS
+   
+Please just show the belows:
+
+Please put Mifare 7B UID card on top of the reader.
+
+Test_Case32
+===========
+Customized Characters Test#001 - !@ #$ %^\n\n
+			
+Expected output: 
+!@04#$1E#$65#$EA#$A9#$48#$80%^
+
+Test_Case33
+===========
+Customized Characters Test#002 -  &* () _+\n\n
+			
+Expected output: 
+&*04()1E()65()EA()A9()48()80_+
+
+Test_Case34
+===========
+"Customized Characters Test#003 - {} || :\n\n"
+
+Expected output: 
+{}04||1E||65||EA||A9||48||80:"
+
+Test_Case35
+===========
+Customized Characters Test#004 - ~< >? <SPACE>-\n\n
+
+Expected output: 
+~<04>?1E>?65>?EA>?A9>?48>?80 -
+
+Test_Case36
+===========
+Customized Characters Test#005 - aB cD eF\n\n
+
+Expected output: 
+aB04cD1ecD65cDeacDa9cD48cD80eF
+
+Test_Case37
+===========
+Customized Characters Test#006 - gH iJ kL\n\n
+
+Expected output: 
+gH04iJ1eiJ65iJeaiJa9iJ48iJ80kL
+
+Test_Case38
+===========
+Customized Characters Test#007 - Mn Op Qr\n\n
+
+Expected output: 
+Mn04Op1eOp65OpeaOpa9Op48Op80Qr
+
+Test_Case39
+===========
+Customized Characters Test#008 - St Uv Wx\n\n
+
+Expected output: 
+St04Uv1eUv65UveaUva9Uv48Uv80Wx
+
+Test_Case40
+===========
+Customized Characters Test#009 - Yz 12 34\n\n
+
+Expected output: 
+Yz04121e126512ea12a91248128034
+
+Test_Case41
+===========
+Customized Characters Test#010 - 56 78 90\n\n
+
+Expected output: 
+5604781e786578ea78a97848788090
+
+Test_Case42
+===========
+Customized Characters Test#011 - [] \ ;'\n\n
+
+Expected output: 
+[]04\\1e\\65\\ea\\a9\\48\\80;'
+
+Test_Case43
+===========
+Customized Characters Test#012 - `, ./ <CAP>a\n\n
+
+Expected output: 
+`,04./1e./65./ea./a9./48./80A
+
+Test_Case44
+===========
+"Customized Characters Test#013 - \\t- <SPACE><SPACE> \\t\\n\n\n"
+
+Expected output: 
+"\t-04  1e  65  ea  a9  48  80\t\n"
+
+Test_Case45
+===========
+"Customized Characters Test#014 - <SPACE><DEL> <DEL><SPACE> <DEL><DEL>\\t\\n\n\n"
+
+Expected output: 
+0 1 6 e a 4 
+
+
+
