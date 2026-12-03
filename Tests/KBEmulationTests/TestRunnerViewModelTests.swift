@@ -32,12 +32,45 @@ final class TestRunnerViewModelTests: XCTestCase {
 
     func testUnimplementedTestHaltsExecution() {
         let vm = TestRunnerViewModel(keyboardService: MockKeyboardService(installedLanguages: [.english]))
-        vm.testNoInput = "1-3"
+        vm.testNoInput = "31-32"
         vm.handleStartOrStopTapped()
 
         XCTAssertFalse(vm.isRunning)
         XCTAssertFalse(vm.isCheckEnabled)
-        XCTAssertTrue(vm.instructionsText.contains("#3"))
+        XCTAssertTrue(vm.instructionsText.contains("#32"))
+    }
+
+    func testCatalogContainsAllTests01Through31() {
+        for number in 1...31 {
+            let testCase = TestCatalog.testCase(for: number)
+            XCTAssertNotNil(testCase, "Missing Test#\(number) in TestCatalog")
+            if let testCase {
+                let expectedTitle = String(format: "Test_Case%02d", number)
+                XCTAssertEqual(testCase.id, number)
+                XCTAssertEqual(testCase.title, expectedTitle)
+                XCTAssertTrue(testCase.header.hasPrefix("\(expectedTitle)\n===========\n"))
+                XCTAssertTrue(testCase.header.hasSuffix("\n\n"))
+                XCTAssertEqual(testCase.instructions, TestCatalog.cardOrderInstructions01To31)
+                XCTAssertFalse(testCase.expectedUID.isEmpty)
+            }
+        }
+        XCTAssertNil(TestCatalog.testCase(for: 32))
+    }
+
+    func testCase21TabAndNewlineExactMatch() {
+        let vm = TestRunnerViewModel(keyboardService: MockKeyboardService(installedLanguages: [.english]))
+        vm.testNoInput = "21"
+        vm.handleStartOrStopTapped()
+
+        let expected21 = TestCatalog.testCase(for: 21)!.expectedUID
+        XCTAssertTrue(expected21.hasPrefix("\n"))
+        XCTAssertTrue(expected21.hasSuffix("\t"))
+
+        vm.uidText = expected21
+        vm.handleCheckTapped()
+
+        XCTAssertEqual(vm.completedResults.count, 1)
+        XCTAssertTrue(vm.completedResults[0].passed)
     }
 
     func testCase01ExactMatchIncludingTrailingSpace() {

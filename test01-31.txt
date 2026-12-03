@@ -39,5 +39,320 @@ Header:
 Expected string:
 "04 1e 65 ea a9 48 80\n01 00 00 00\n01 01 04 10 c3 0b 0e 05\n2a 0a 3c 00\n00 22 17 c5\n38 87 0b 2e 34 0d 02 d0\nae 31 95 04 08 00 12 e0\nc9 d7 a9 84 50 01 04 e0\nf7 eb 82 0d\n"
    
+Test#03 details
+---------------
+Header:	
+Test_Case03
+===========
+Reversed All (0x01) & iOS on-Screen Keyboard\n\n
 	
-	
+Expected string:
+"80 48 A9 EA 65 1E 04\n00 00 00 01\n05 0E 0B C3 10 04 01 01\n00 3C 0A 2A\nC5 17 22 00\nD0 02 0D 34 2E 0B 87 38\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\n0D 82 EB F7\n"
+
+test04
+------
+Header:
+
+Test_Case04
+===========
+Output_Format1 (Decimal in Byte) & iOS onScreen Keyboard\n\n
+
+Expected string: 
+"004 030 101 234 169 072 128\n001 000 000 000\n001 001 004 016 195 011 014 005\n042 010 060 000\n000 034 023 197\n056 135 011 046 052 013 002 208\n174 049 149 004 008 000 018 224\n201 215 169 132 080 001 004 224\n247 235 130 013\n"
+
+test05
+------
+Header:
+
+Test_Case05
+===========
+Output_Format2 (Decimal Word)\n\n
+
+Expected string: 
+"1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n1 6 7 7 7 2 1 6\n7 2 3 4 3 5 3 9 0 5 2 9 0 8 0 3 7\n7 0 5 3 1 3 7 9 2\n2 2 3 4 3 0 9\n4 0 7 3 2 3 6 6 8 1 0 4 9 5 7 2 0 4 8\n1 2 5 5 1 9 7 7 4 8 1 0 0 4 9 1 3 3 7 6\n1 4 5 4 4 2 7 9 9 0 7 3 5 9 3 2 7 4 5 6\n4 1 5 9 4 0 6 6 0 5\n"
+
+test06
+------
+Header:
+
+Test_Case06
+===========
+Output_Format3 (6H-6H)\n\n
+
+Expected string: 
+"A9 48 80\n00 00 00\n0B 0E 05\n0A 3C 00\n22 17 C5\n0D 02 D0\n00 12 E0\n01 04 E0\nEB 82 0D\n"
+
+test07
+------
+Header:
+
+Test_Case07
+===========
+Output_Format4 (8H-8H)\n\n
+
+Expected string: 
+"EA A9 48 80\n01 00 00 00\nC3 0B 0E 05\n2A 0A 3C 00\n00 22 17 C5\n34 0D 02 D0\n08 00 12 E0\n50 01 04 E0\nF7 EB 82 0D\n"
+
+test08
+------
+Header:
+
+Test_Case08
+===========
+Output_Format5 (10H-10H)\n\n
+
+Expected string: 
+"65 EA A9 48 80\n00 01 00 00 00\n10 C3 0B 0E 05\n00 2A 0A 3C 00\n00 00 22 17 C5\n2E 34 0D 02 D0\n04 08 00 12 E0\n84 50 01 04 E0\n00 F7 EB 82 0D\n"
+
+test09
+------
+Header:
+
+Test_Case09
+===========
+Output_Format6 (14H-14H)\n\n
+
+Expected string: 
+"04 1E 65 EA A9 48 80\n00 00 00 01 00 00 00\n01 04 10 C3 0B 0E 05\n00 00 00 2A 0A 3C 00\n00 00 00 00 22 17 C5\n87 0B 2E 34 0D 02 D0\n31 95 04 08 00 12 E0\nD7 A9 84 50 01 04 E0\n00 00 00 F7 EB 82 0D\n"
+
+test10
+------
+Header:
+
+Test_Case10
+===========
+Output_Format7 (20H-20H)\n\n
+
+Expected string: 
+"00 00 00 04 1E 65 EA A9 48 80\n00 00 00 00 00 00 01 00 00 00\n00 00 01 01 04 10 C3 0B 0E 05\n00 00 00 00 00 00 2A 0A 3C 00\n00 00 00 00 00 00 00 22 17 C5\n00 00 38 87 0B 2E 34 0D 02 D0\n00 00 AE 31 95 04 08 00 12 E0\n00 00 C9 D7 A9 84 50 01 04 E0\n00 00 00 00 00 00 F7 EB 82 0D\n"
+
+test11
+------
+Header:
+
+Test_Case11
+===========
+Output_Format8 (6H-8D)\n\n
+			
+Expected string: 
+"1 1 0 9 4 1 4 4\n0 0 0 0 0 0 0 0\n0 0 7 2 4 4 8 5\n0 0 6 7 0 7 2 0\n0 2 2 3 4 3 0 9\n0 0 8 5 2 6 8 8\n0 0 0 0 4 8 3 2\n0 0 0 6 6 7 8 4\n1 5 4 3 4 2 5 3\n"
+
+test12
+------
+Header:
+
+Test_Case12
+===========
+Output_Format9 (6H-10D)\n\n
+
+Expected string: 
+"0 0 1 1 0 9 4 1 4 4\n0 0 0 0 0 0 0 0 0 0\n0 0 0 0 7 2 4 4 8 5\n0 0 0 0 6 7 0 7 2 0\n0 0 0 2 2 3 4 3 0 9\n0 0 0 0 8 5 2 6 8 8\n0 0 0 0 0 0 4 8 3 2\n0 0 0 0 0 6 6 7 8 4\n0 0 1 5 4 3 4 2 5 3\n"
+
+test13
+------
+Header:
+
+Test_Case13
+===========
+Output_Format10 (8H-10D)\n\n
+			
+Expected string: 
+"3 9 3 6 9 6 2 6 8 8\n0 0 1 6 7 7 7 2 1 6\n3 2 7 2 2 8 1 6 0 5\n0 7 0 5 3 1 3 7 9 2\n0 0 0 2 2 3 4 3 0 9\n0 8 7 3 2 6 7 9 2 0\n0 1 3 4 2 2 2 5 6 0\n1 3 4 2 2 4 4 0 6 4\n4 1 5 9 4 0 6 6 0 5\n"
+
+test14
+------
+Header:
+
+Test_Case14
+===========
+Output_Format11 (10H-14D)\n\n
+			
+Expected string: 
+"0 0 4 3 7 7 2 8 6 5 9 5 8 4\n0 0 0 0 0 0 1 6 7 7 7 2 1 6\n0 0 0 7 1 9 9 1 7 5 8 3 4 1\n0 0 0 0 0 7 0 5 3 1 3 7 9 2\n0 0 0 0 0 0 0 2 2 3 4 3 0 9\n0 0 1 9 8 4 4 1 7 6 3 5 3 6\n0 0 0 1 7 3 1 4 0 9 1 7 4 4\n0 0 5 6 8 2 7 7 9 2 7 1 3 6\n0 0 0 0 4 1 5 9 4 0 6 6 0 5\n"
+
+test15
+------
+Header:
+
+Test_Case15
+===========
+Output_Format12 (2H4H-8D)\n\n
+			
+Expected string: 
+"1 6 9 1 8 5 6 0\n0 0 0 0 0 0 0 0\n0 1 1 0 3 5 8 9\n0 1 0 1 5 3 6 0\n0 3 4 0 6 0 8 5\n0 1 3 0 0 7 2 0\n0 0 0 0 4 8 3 2\n0 0 1 0 1 2 4 8\n2 3 5 3 3 2 9 3\n"
+
+test16
+------
+Header:
+
+Test_Case16
+===========
+Output_Format13 (14H-17D)\n\n
+			
+Expected string: 
+"0 1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n0 0 0 0 0 0 0 0 0 1 6 7 7 7 2 1 6\n0 0 2 8 5 9 4 5 0 1 4 9 8 0 1 0 1\n0 0 0 0 0 0 0 0 7 0 5 3 1 3 7 9 2\n0 0 0 0 0 0 0 0 0 0 2 2 3 4 3 0 9\n3 8 0 1 1 4 1 4 9 2 5 6 0 7 6 3 2\n1 3 9 5 6 1 1 8 4 0 5 4 5 2 5 1 2\n6 0 7 0 3 5 0 5 7 3 5 8 1 2 3 2 0\n0 0 0 0 0 0 0 4 1 5 9 4 0 6 6 0 5\n"
+
+test17
+------
+Header:
+
+Test_Case17
+===========
+Output_Format14 (14H-17D Removing Leading 0s)\n\n
+
+Expected string: 
+"1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n1 6 7 7 7 2 1 6\n2 8 5 9 4 5 0 1 4 9 8 0 1 0 1\n7 0 5 3 1 3 7 9 2\n2 2 3 4 3 0 9\n3 8 0 1 1 4 1 4 9 2 5 6 0 7 6 3 2\n1 3 9 5 6 1 1 8 4 0 5 4 5 2 5 1 2\n6 0 7 0 3 5 0 5 7 3 5 8 1 2 3 2 0\n4 1 5 9 4 0 6 6 0 5\n"
+
+test18
+------
+Header:
+
+Test_Case18
+===========
+Character_Test1\n\n
+
+Expected string: 
+"-041E65EAA94880\n-01000000\n-01010410C30B0E05\n-2A0A3C00\n-002217C5\n-38870B2E340D02D0\n-AE319504080012E0\n-C9D7A984500104E0\n-F7EB820D\n"
+
+test19
+------
+Header:
+
+Test_Case19
+===========
+Character_Test2\n\n
+
+Expected string: 
+"-04;1E;65;EA;A9;48;80\n-01;00;00;00\n-01;01;04;10;C3;0B;0E;05\n-2A;0A;3C;00\n-00;22;17;C5\n-38;87;0B;2E;34;0D;02;D0\n-AE;31;95;04;08;00;12;E0\n-C9;D7;A9;84;50;01;04;E0\n-F7;EB;82;0D\n"
+
+test20
+------
+Header:
+
+Test_Case20
+===========
+Character_Test3\n\n
+
+Expected string: 
+",0401E0650EA0A9048080 ,01000000000 ,010010040100C300B00E005 ,2A00A03C000 ,000220170C5 ,3808700B02E03400D0020D0 ,AE0310950040080000120E0 ,C90D70A90840500010040E0 ,F70EB08200D "
+
+test21
+------
+Header:
+
+Test_Case21
+===========
+Character_Test4\n\n
+
+Expected string: 
+"\n04 1E 65 EA A9 48 80\t\n01 00 00 00\t\n01 01 04 10 C3 0B 0E 05\t\n2A 0A 3C 00\t\n00 22 17 C5\t\n38 87 0B 2E 34 0D 02 D0\t\nAE 31 95 04 08 00 12 E0\t\nC9 D7 A9 84 50 01 04 E0\t\nF7 EB 82 0D\t"
+
+test22
+------
+Header:
+
+Test_Case22
+===========
+Character_Test5\n\n
+
+Expected string: 
+"04 1E 65 EA A9 48 80-01 00 00 00-01 01 04 10 C3 0B 0E 05-2A 0A 3C 00-00 22 17 C5-38 87 0B 2E 34 0D 02 D0-AE 31 95 04 08 00 12 E0-C9 D7 A9 84 50 01 04 E0-F7 EB 82 0D-"
+
+test23
+------
+Header:
+
+Test_Case23
+===========
+Character_Test6\n\n
+
+Expected string: 
+"04 1E 65 EA A9 48 801 00 00 001 01 04 10 C3 0B 0E 02A 0A 3C 000 22 17 C38 87 0B 2E 34 0D 02 DAE 31 95 04 08 00 12 EC9 D7 A9 84 50 01 04 EF7 EB 82 0"
+
+test24
+------
+Header:
+
+Test_Case24
+===========
+Character_Test7\n\n
+
+Expected string: 
+"04,1E,65,EA,A9,48,80;01,00,00,00;01,01,04,10,C3,0B,0E,05;2A,0A,3C,00;00,22,17,C5;38,87,0B,2E,34,0D,02,D0;AE,31,95,04,08,00,12,E0;C9,D7,A9,84,50,01,04,E0;F7,EB,82,0D;"
+
+test25
+------
+Header:
+
+Test_Case25
+===========
+Character_Test8\n\n
+
+Expected string: 
+"04-1E-65-EA-A9-48-80,01-00-00-00,01-01-04-10-C3-0B-0E-05,2A-0A-3C-00,00-22-17-C5,38-87-0B-2E-34-0D-02-D0,AE-31-95-04-08-00-12-E0,C9-D7-A9-84-50-01-04-E0,F7-EB-82-0D,"
+
+test26
+------
+Header:
+
+Test_Case26
+===========
+Character_Test9\n\n
+
+Expected string: 
+"04-1E-65-EA-A9-48-80\n01-00-00-00\n01-01-04-10-C3-0B-0E-05\n2A-0A-3C-00\n00-22-17-C5\n38-87-0B-2E-34-0D-02-D0\nAE-31-95-04-08-00-12-E0\nC9-D7-A9-84-50-01-04-E0\nF7-EB-82-0D\n"
+
+test27
+------
+Header:
+
+Test_Case27
+===========
+Character_Test10\n\n
+
+Expected string:  
+";04\n1E\n65\nEA\nA9\n48\n80;01\n00\n00\n00;01\n01\n04\n10\nC3\n0B\n0E\n05;2A\n0A\n3C\n00;00\n22\n17\nC5;38\n87\n0B\n2E\n34\n0D\n02\nD0;AE\n31\n95\n04\n08\n00\n12\nE0;C9\nD7\nA9\n84\n50\n01\n04\nE0;F7\nEB\n82\n0D"
+
+test28
+------
+Header:
+
+Test_Case28
+===========
+4-Byte UID\n\n
+
+Expected string:  
+"01 00 00 00\n2A 0A 3C 00\n00 22 17 C5\nF7 EB 82 0D\n"
+
+test29
+------
+Header:
+
+Test_Case29
+===========
+Reverse All (0x06)\n\n
+
+Expected string:  
+"80 48 A9 EA 65 1E 04\n00 00 00 01\n05 0E 0B C3 10 04 01 01\n00 3C 0A 2A\nC5 17 22 00\nD0 02 0D 34 2E 0B 87 38\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\n0D 82 EB F7\n"
+
+test30
+------
+Header:
+
+Test_Case30
+===========
+Reversed All except 15693 & Caps Sync\n\n
+
+Expected string:  
+"80 48 a9 ea 65 1e 04\n00 00 00 01\n05 0e 0b c3 10 04 01 01\n00 3c 0a 2a\nc5 17 22 00\nd0 02 0d 34 2e 0b 87 38\nae 31 95 04 08 00 12 e0\nc9 d7 a9 84 50 01 04 e0\n0d 82 eb f7\n"
+
+test31
+------
+Header:
+
+Test_Case31
+===========
+Reversed 15693 Only & Caps Sync\n\n
+
+Expected string:  
+"04 1E 65 EA A9 48 80\n01 00 00 00\n01 01 04 10 C3 0B 0E 05\n2A 0A 3C 00\n00 22 17 C5\n38 87 0B 2E 34 0D 02 D0\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\nF7 EB 82 0D\n"

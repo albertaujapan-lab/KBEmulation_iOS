@@ -17,7 +17,7 @@ enum TestCatalog {
     """
 
     /// Registry of implemented test cases keyed by 1-based test number.
-    /// Additional tests (3...52) can be added directly to this dictionary.
+    /// Additional English tests (32...52) can be added directly to this dictionary.
     static let testsByNumber: [Int: TestCase] = [
         1: TestCase(
             id: 1,
@@ -32,6 +32,209 @@ enum TestCatalog {
             header: "Test_Case02\n===========\nCap_Off\n\n",
             instructions: cardOrderInstructions01To31,
             expectedUID: "04 1e 65 ea a9 48 80\n01 00 00 00\n01 01 04 10 c3 0b 0e 05\n2a 0a 3c 00\n00 22 17 c5\n38 87 0b 2e 34 0d 02 d0\nae 31 95 04 08 00 12 e0\nc9 d7 a9 84 50 01 04 e0\nf7 eb 82 0d\n"
+        ),
+        3: TestCase(
+            id: 3,
+            title: "Test_Case03",
+            header: "Test_Case03\n===========\nReversed All (0x01) & iOS on-Screen Keyboard\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "80 48 A9 EA 65 1E 04\n00 00 00 01\n05 0E 0B C3 10 04 01 01\n00 3C 0A 2A\nC5 17 22 00\nD0 02 0D 34 2E 0B 87 38\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\n0D 82 EB F7\n"
+        ),
+        4: TestCase(
+            id: 4,
+            title: "Test_Case04",
+            header: "Test_Case04\n===========\nOutput_Format1 (Decimal in Byte) & iOS onScreen Keyboard\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "004 030 101 234 169 072 128\n001 000 000 000\n001 001 004 016 195 011 014 005\n042 010 060 000\n000 034 023 197\n056 135 011 046 052 013 002 208\n174 049 149 004 008 000 018 224\n201 215 169 132 080 001 004 224\n247 235 130 013\n"
+        ),
+        5: TestCase(
+            id: 5,
+            title: "Test_Case05",
+            header: "Test_Case05\n===========\nOutput_Format2 (Decimal Word)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n1 6 7 7 7 2 1 6\n7 2 3 4 3 5 3 9 0 5 2 9 0 8 0 3 7\n7 0 5 3 1 3 7 9 2\n2 2 3 4 3 0 9\n4 0 7 3 2 3 6 6 8 1 0 4 9 5 7 2 0 4 8\n1 2 5 5 1 9 7 7 4 8 1 0 0 4 9 1 3 3 7 6\n1 4 5 4 4 2 7 9 9 0 7 3 5 9 3 2 7 4 5 6\n4 1 5 9 4 0 6 6 0 5\n"
+        ),
+        6: TestCase(
+            id: 6,
+            title: "Test_Case06",
+            header: "Test_Case06\n===========\nOutput_Format3 (6H-6H)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "A9 48 80\n00 00 00\n0B 0E 05\n0A 3C 00\n22 17 C5\n0D 02 D0\n00 12 E0\n01 04 E0\nEB 82 0D\n"
+        ),
+        7: TestCase(
+            id: 7,
+            title: "Test_Case07",
+            header: "Test_Case07\n===========\nOutput_Format4 (8H-8H)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "EA A9 48 80\n01 00 00 00\nC3 0B 0E 05\n2A 0A 3C 00\n00 22 17 C5\n34 0D 02 D0\n08 00 12 E0\n50 01 04 E0\nF7 EB 82 0D\n"
+        ),
+        8: TestCase(
+            id: 8,
+            title: "Test_Case08",
+            header: "Test_Case08\n===========\nOutput_Format5 (10H-10H)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "65 EA A9 48 80\n00 01 00 00 00\n10 C3 0B 0E 05\n00 2A 0A 3C 00\n00 00 22 17 C5\n2E 34 0D 02 D0\n04 08 00 12 E0\n84 50 01 04 E0\n00 F7 EB 82 0D\n"
+        ),
+        9: TestCase(
+            id: 9,
+            title: "Test_Case09",
+            header: "Test_Case09\n===========\nOutput_Format6 (14H-14H)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04 1E 65 EA A9 48 80\n00 00 00 01 00 00 00\n01 04 10 C3 0B 0E 05\n00 00 00 2A 0A 3C 00\n00 00 00 00 22 17 C5\n87 0B 2E 34 0D 02 D0\n31 95 04 08 00 12 E0\nD7 A9 84 50 01 04 E0\n00 00 00 F7 EB 82 0D\n"
+        ),
+        10: TestCase(
+            id: 10,
+            title: "Test_Case10",
+            header: "Test_Case10\n===========\nOutput_Format7 (20H-20H)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "00 00 00 04 1E 65 EA A9 48 80\n00 00 00 00 00 00 01 00 00 00\n00 00 01 01 04 10 C3 0B 0E 05\n00 00 00 00 00 00 2A 0A 3C 00\n00 00 00 00 00 00 00 22 17 C5\n00 00 38 87 0B 2E 34 0D 02 D0\n00 00 AE 31 95 04 08 00 12 E0\n00 00 C9 D7 A9 84 50 01 04 E0\n00 00 00 00 00 00 F7 EB 82 0D\n"
+        ),
+        11: TestCase(
+            id: 11,
+            title: "Test_Case11",
+            header: "Test_Case11\n===========\nOutput_Format8 (6H-8D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "1 1 0 9 4 1 4 4\n0 0 0 0 0 0 0 0\n0 0 7 2 4 4 8 5\n0 0 6 7 0 7 2 0\n0 2 2 3 4 3 0 9\n0 0 8 5 2 6 8 8\n0 0 0 0 4 8 3 2\n0 0 0 6 6 7 8 4\n1 5 4 3 4 2 5 3\n"
+        ),
+        12: TestCase(
+            id: 12,
+            title: "Test_Case12",
+            header: "Test_Case12\n===========\nOutput_Format9 (6H-10D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "0 0 1 1 0 9 4 1 4 4\n0 0 0 0 0 0 0 0 0 0\n0 0 0 0 7 2 4 4 8 5\n0 0 0 0 6 7 0 7 2 0\n0 0 0 2 2 3 4 3 0 9\n0 0 0 0 8 5 2 6 8 8\n0 0 0 0 0 0 4 8 3 2\n0 0 0 0 0 6 6 7 8 4\n0 0 1 5 4 3 4 2 5 3\n"
+        ),
+        13: TestCase(
+            id: 13,
+            title: "Test_Case13",
+            header: "Test_Case13\n===========\nOutput_Format10 (8H-10D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "3 9 3 6 9 6 2 6 8 8\n0 0 1 6 7 7 7 2 1 6\n3 2 7 2 2 8 1 6 0 5\n0 7 0 5 3 1 3 7 9 2\n0 0 0 2 2 3 4 3 0 9\n0 8 7 3 2 6 7 9 2 0\n0 1 3 4 2 2 2 5 6 0\n1 3 4 2 2 4 4 0 6 4\n4 1 5 9 4 0 6 6 0 5\n"
+        ),
+        14: TestCase(
+            id: 14,
+            title: "Test_Case14",
+            header: "Test_Case14\n===========\nOutput_Format11 (10H-14D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "0 0 4 3 7 7 2 8 6 5 9 5 8 4\n0 0 0 0 0 0 1 6 7 7 7 2 1 6\n0 0 0 7 1 9 9 1 7 5 8 3 4 1\n0 0 0 0 0 7 0 5 3 1 3 7 9 2\n0 0 0 0 0 0 0 2 2 3 4 3 0 9\n0 0 1 9 8 4 4 1 7 6 3 5 3 6\n0 0 0 1 7 3 1 4 0 9 1 7 4 4\n0 0 5 6 8 2 7 7 9 2 7 1 3 6\n0 0 0 0 4 1 5 9 4 0 6 6 0 5\n"
+        ),
+        15: TestCase(
+            id: 15,
+            title: "Test_Case15",
+            header: "Test_Case15\n===========\nOutput_Format12 (2H4H-8D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "1 6 9 1 8 5 6 0\n0 0 0 0 0 0 0 0\n0 1 1 0 3 5 8 9\n0 1 0 1 5 3 6 0\n0 3 4 0 6 0 8 5\n0 1 3 0 0 7 2 0\n0 0 0 0 4 8 3 2\n0 0 1 0 1 2 4 8\n2 3 5 3 3 2 9 3\n"
+        ),
+        16: TestCase(
+            id: 16,
+            title: "Test_Case16",
+            header: "Test_Case16\n===========\nOutput_Format13 (14H-17D)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "0 1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n0 0 0 0 0 0 0 0 0 1 6 7 7 7 2 1 6\n0 0 2 8 5 9 4 5 0 1 4 9 8 0 1 0 1\n0 0 0 0 0 0 0 0 7 0 5 3 1 3 7 9 2\n0 0 0 0 0 0 0 0 0 0 2 2 3 4 3 0 9\n3 8 0 1 1 4 1 4 9 2 5 6 0 7 6 3 2\n1 3 9 5 6 1 1 8 4 0 5 4 5 2 5 1 2\n6 0 7 0 3 5 0 5 7 3 5 8 1 2 3 2 0\n0 0 0 0 0 0 0 4 1 5 9 4 0 6 6 0 5\n"
+        ),
+        17: TestCase(
+            id: 17,
+            title: "Test_Case17",
+            header: "Test_Case17\n===========\nOutput_Format14 (14H-17D Removing Leading 0s)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "1 1 5 9 3 2 2 9 8 4 3 3 5 4 8 8\n1 6 7 7 7 2 1 6\n2 8 5 9 4 5 0 1 4 9 8 0 1 0 1\n7 0 5 3 1 3 7 9 2\n2 2 3 4 3 0 9\n3 8 0 1 1 4 1 4 9 2 5 6 0 7 6 3 2\n1 3 9 5 6 1 1 8 4 0 5 4 5 2 5 1 2\n6 0 7 0 3 5 0 5 7 3 5 8 1 2 3 2 0\n4 1 5 9 4 0 6 6 0 5\n"
+        ),
+        18: TestCase(
+            id: 18,
+            title: "Test_Case18",
+            header: "Test_Case18\n===========\nCharacter_Test1\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "-041E65EAA94880\n-01000000\n-01010410C30B0E05\n-2A0A3C00\n-002217C5\n-38870B2E340D02D0\n-AE319504080012E0\n-C9D7A984500104E0\n-F7EB820D\n"
+        ),
+        19: TestCase(
+            id: 19,
+            title: "Test_Case19",
+            header: "Test_Case19\n===========\nCharacter_Test2\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "-04;1E;65;EA;A9;48;80\n-01;00;00;00\n-01;01;04;10;C3;0B;0E;05\n-2A;0A;3C;00\n-00;22;17;C5\n-38;87;0B;2E;34;0D;02;D0\n-AE;31;95;04;08;00;12;E0\n-C9;D7;A9;84;50;01;04;E0\n-F7;EB;82;0D\n"
+        ),
+        20: TestCase(
+            id: 20,
+            title: "Test_Case20",
+            header: "Test_Case20\n===========\nCharacter_Test3\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: ",0401E0650EA0A9048080 ,01000000000 ,010010040100C300B00E005 ,2A00A03C000 ,000220170C5 ,3808700B02E03400D0020D0 ,AE0310950040080000120E0 ,C90D70A90840500010040E0 ,F70EB08200D "
+        ),
+        21: TestCase(
+            id: 21,
+            title: "Test_Case21",
+            header: "Test_Case21\n===========\nCharacter_Test4\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "\n04 1E 65 EA A9 48 80\t\n01 00 00 00\t\n01 01 04 10 C3 0B 0E 05\t\n2A 0A 3C 00\t\n00 22 17 C5\t\n38 87 0B 2E 34 0D 02 D0\t\nAE 31 95 04 08 00 12 E0\t\nC9 D7 A9 84 50 01 04 E0\t\nF7 EB 82 0D\t"
+        ),
+        22: TestCase(
+            id: 22,
+            title: "Test_Case22",
+            header: "Test_Case22\n===========\nCharacter_Test5\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04 1E 65 EA A9 48 80-01 00 00 00-01 01 04 10 C3 0B 0E 05-2A 0A 3C 00-00 22 17 C5-38 87 0B 2E 34 0D 02 D0-AE 31 95 04 08 00 12 E0-C9 D7 A9 84 50 01 04 E0-F7 EB 82 0D-"
+        ),
+        23: TestCase(
+            id: 23,
+            title: "Test_Case23",
+            header: "Test_Case23\n===========\nCharacter_Test6\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04 1E 65 EA A9 48 801 00 00 001 01 04 10 C3 0B 0E 02A 0A 3C 000 22 17 C38 87 0B 2E 34 0D 02 DAE 31 95 04 08 00 12 EC9 D7 A9 84 50 01 04 EF7 EB 82 0"
+        ),
+        24: TestCase(
+            id: 24,
+            title: "Test_Case24",
+            header: "Test_Case24\n===========\nCharacter_Test7\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04,1E,65,EA,A9,48,80;01,00,00,00;01,01,04,10,C3,0B,0E,05;2A,0A,3C,00;00,22,17,C5;38,87,0B,2E,34,0D,02,D0;AE,31,95,04,08,00,12,E0;C9,D7,A9,84,50,01,04,E0;F7,EB,82,0D;"
+        ),
+        25: TestCase(
+            id: 25,
+            title: "Test_Case25",
+            header: "Test_Case25\n===========\nCharacter_Test8\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04-1E-65-EA-A9-48-80,01-00-00-00,01-01-04-10-C3-0B-0E-05,2A-0A-3C-00,00-22-17-C5,38-87-0B-2E-34-0D-02-D0,AE-31-95-04-08-00-12-E0,C9-D7-A9-84-50-01-04-E0,F7-EB-82-0D,"
+        ),
+        26: TestCase(
+            id: 26,
+            title: "Test_Case26",
+            header: "Test_Case26\n===========\nCharacter_Test9\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04-1E-65-EA-A9-48-80\n01-00-00-00\n01-01-04-10-C3-0B-0E-05\n2A-0A-3C-00\n00-22-17-C5\n38-87-0B-2E-34-0D-02-D0\nAE-31-95-04-08-00-12-E0\nC9-D7-A9-84-50-01-04-E0\nF7-EB-82-0D\n"
+        ),
+        27: TestCase(
+            id: 27,
+            title: "Test_Case27",
+            header: "Test_Case27\n===========\nCharacter_Test10\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: ";04\n1E\n65\nEA\nA9\n48\n80;01\n00\n00\n00;01\n01\n04\n10\nC3\n0B\n0E\n05;2A\n0A\n3C\n00;00\n22\n17\nC5;38\n87\n0B\n2E\n34\n0D\n02\nD0;AE\n31\n95\n04\n08\n00\n12\nE0;C9\nD7\nA9\n84\n50\n01\n04\nE0;F7\nEB\n82\n0D"
+        ),
+        28: TestCase(
+            id: 28,
+            title: "Test_Case28",
+            header: "Test_Case28\n===========\n4-Byte UID\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "01 00 00 00\n2A 0A 3C 00\n00 22 17 C5\nF7 EB 82 0D\n"
+        ),
+        29: TestCase(
+            id: 29,
+            title: "Test_Case29",
+            header: "Test_Case29\n===========\nReverse All (0x06)\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "80 48 A9 EA 65 1E 04\n00 00 00 01\n05 0E 0B C3 10 04 01 01\n00 3C 0A 2A\nC5 17 22 00\nD0 02 0D 34 2E 0B 87 38\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\n0D 82 EB F7\n"
+        ),
+        30: TestCase(
+            id: 30,
+            title: "Test_Case30",
+            header: "Test_Case30\n===========\nReversed All except 15693 & Caps Sync\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "80 48 a9 ea 65 1e 04\n00 00 00 01\n05 0e 0b c3 10 04 01 01\n00 3c 0a 2a\nc5 17 22 00\nd0 02 0d 34 2e 0b 87 38\nae 31 95 04 08 00 12 e0\nc9 d7 a9 84 50 01 04 e0\n0d 82 eb f7\n"
+        ),
+        31: TestCase(
+            id: 31,
+            title: "Test_Case31",
+            header: "Test_Case31\n===========\nReversed 15693 Only & Caps Sync\n\n",
+            instructions: cardOrderInstructions01To31,
+            expectedUID: "04 1E 65 EA A9 48 80\n01 00 00 00\n01 01 04 10 C3 0B 0E 05\n2A 0A 3C 00\n00 22 17 C5\n38 87 0B 2E 34 0D 02 D0\nE0 12 00 08 04 95 31 AE\nE0 04 01 50 84 A9 D7 C9\nF7 EB 82 0D\n"
         )
     ]
 

@@ -31,5 +31,5 @@ Native Swift / SwiftUI iOS & iPadOS (16.0+) application for verifying HID keyboa
 4. **Enable Virtual Keyboards on iOS**:
    - Ensure **English (US)**, **French (France)**, and **Lithuanian** keyboards are added under **Settings → General → Keyboard → Keyboards**.
 
-## Adding Remaining Tests (Test#03 – Test#52)
-Add new `TestCase` entries to `TestCatalog.testsByNumber` in `Sources/Models/TestCatalog.swift`.
+## Adding Remaining Tests (Test#32 – Test#52)
+Tests `Test#01`–`Test#31` are implemented. Add remaining English `TestCase` entries (`32...52`) to `TestCatalog.testsByNumber` in `Sources/Models/TestCatalog.swift`.
